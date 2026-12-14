@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+:root {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', 'Brush Script MT', cursive;
+  --font-sans: 'Inter Variable', Inter, Arial, sans-serif;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  min-width: 320px;
+}
+
+html:has(.invitation-surround) { scroll-behavior: smooth; }
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.invitation-surround {
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  background: var(--secondary-bg);
+  background: color-mix(in srgb, var(--secondary-bg), var(--primary-bg) 47%);
+}
+
+.invitation-frame {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--primary-bg);
+  color: var(--ink);
+  overflow: hidden;
+  overflow: clip;
+  box-shadow: 0 0 68px color-mix(in srgb, var(--ink) 15%, transparent);
+}
+
+.invitation-frame--preview {
+  min-height: 100%;
+  box-shadow: none;
+}
+
+.invitation-content {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.invitation-content:focus { outline: none; }
+
+.app-loading {
+  margin: 4rem auto;
+  padding: 1rem;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
+
+@media (min-width: 640px) {
+  html:has(.invitation-surround) { scrollbar-gutter: stable both-edges; }
+}

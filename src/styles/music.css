@@ -1,0 +1,80 @@
+.wedding-music {
+  padding: 3.8rem max(1.5rem, 8vw);
+  padding-inline: clamp(1.5rem, 8%, 2.75rem);
+  background: var(--secondary-bg);
+  color: var(--ink);
+  text-align: center;
+}
+
+.wedding-music > svg { display: block; margin: 0 auto 0.65rem; }
+
+.wedding-music h2 {
+  margin: 0 0 1.55rem;
+  font: 500 clamp(2rem, 8.5vw, 2.75rem)/1.05 var(--font-serif);
+}
+
+.wedding-music__panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--gold), transparent 33%);
+  background: color-mix(in srgb, var(--paper), transparent 39%);
+}
+
+.wedding-music__toggle, .floating-music {
+  display: grid;
+  min-width: 46px;
+  min-height: 46px;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.wedding-music__track { text-align: left; }
+
+.wedding-music__track p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font: 600 1.35rem/1.1 var(--font-serif);
+}
+
+.wedding-music__track > span, .wedding-music__time { font-size: 0.72rem; }
+
+.wedding-music__progress {
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 0.15rem 0 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.wedding-music__progress:disabled { cursor: default; }
+
+.wedding-music__time {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.floating-music-position {
+  position: fixed;
+  z-index: 10;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  justify-content: flex-end;
+  width: min(100%, 480px);
+  padding-inline: max(1rem, env(safe-area-inset-right));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.floating-music {
+  pointer-events: auto;
+  box-shadow: 0 4px 17px color-mix(in srgb, var(--ink), transparent 83%);
+}

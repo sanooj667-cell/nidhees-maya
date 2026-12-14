@@ -1,0 +1,415 @@
+.envelope-opening {
+  --opening-ivory: var(--primary-bg, #faf7f0);
+  --opening-white: var(--paper, #fffdf8);
+  --opening-ink: var(--ink, #40352e);
+  --opening-gold: var(--gold, #b89b72);
+  --opening-beige: var(--secondary-bg, #e8dcc8);
+  --opening-serif: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  --opening-script: var(--font-script, 'Great Vibes', cursive);
+  --opening-sans: var(--font-sans, Inter, sans-serif);
+  position: fixed;
+  z-index: 50;
+  inset: 0 max(0px, calc((100% - 480px) / 2));
+  height: 100vh;
+  height: 100dvh;
+  color: var(--opening-ink);
+  background: var(--opening-ivory);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  text-align: center;
+}
+
+.envelope-opening::-webkit-scrollbar { display: none; }
+
+.envelope-opening[data-opening] {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.envelope-opening__stationery {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: max(100%, 32rem);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2.25rem, 6dvh, 4rem);
+  padding: max(3.4rem, env(safe-area-inset-top)) max(1.55rem, env(safe-area-inset-right))
+    max(3.4rem, env(safe-area-inset-bottom)) max(1.55rem, env(safe-area-inset-left));
+  background-color: var(--opening-ivory);
+  overflow: hidden;
+}
+
+.envelope-opening__stationery::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: var(--envelope-paper-image) center / 420px;
+  opacity: 0.46;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  content: '';
+}
+
+.envelope-opening__frame {
+  position: absolute;
+  z-index: -1;
+  inset: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  border: 1px solid var(--opening-gold);
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.envelope-opening__frame::after {
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--opening-gold);
+  opacity: 0.42;
+  content: '';
+}
+
+.envelope-opening__flowers {
+  position: absolute;
+  width: clamp(11rem, 52%, 15.5rem);
+  height: auto;
+  z-index: -1;
+  opacity: 0.7;
+  pointer-events: none;
+  user-select: none;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.envelope-opening__flowers[hidden] { display: none; }
+
+.envelope-opening__flowers--top {
+  top: -3.25rem;
+  right: -3.8rem;
+  transform: rotate(169deg);
+}
+
+.envelope-opening__flowers--bottom {
+  bottom: -3.65rem;
+  left: -3.25rem;
+  transform: rotate(-8deg);
+}
+
+.envelope-opening__heading {
+  width: 100%;
+  position: relative;
+}
+
+.envelope-opening__rule {
+  display: flex;
+  width: 4.5rem;
+  margin: 0 auto 1.55rem;
+  align-items: center;
+  gap: 0.43rem;
+  color: var(--opening-gold);
+}
+
+.envelope-opening__rule::before,
+.envelope-opening__rule::after {
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  content: '';
+}
+
+.envelope-opening__rule i {
+  width: 0.32rem;
+  height: 0.32rem;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.envelope-opening__label,
+.envelope-opening__date,
+.envelope-opening__prompt,
+.envelope-paper__letter-label {
+  display: block;
+  margin: 0;
+  font-family: var(--opening-sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.envelope-opening__names {
+  margin: 0.62rem 0 0.8rem;
+  color: var(--opening-ink);
+  font: 500 clamp(2.6rem, 10.8vw, 3.75rem) / 0.97 var(--opening-serif);
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.envelope-opening__names span,
+.envelope-paper__letter-names i {
+  color: var(--opening-gold);
+  color: color-mix(in srgb, var(--opening-gold) 78%, var(--opening-ink));
+  font-family: var(--opening-script);
+  font-size: 0.66em;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.envelope-opening__date {
+  margin: 0.95rem 0 0;
+  letter-spacing: 0.22em;
+}
+
+.envelope-opening__trigger {
+  position: relative;
+  display: flex;
+  width: min(100%, 21rem);
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.7rem, 5dvh, 3rem);
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-opening__trigger[aria-disabled='true'] { cursor: default; }
+
+.envelope-opening__prompt {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.75rem;
+  padding: 0 0.6rem;
+  border-radius: 0.2rem;
+}
+
+.envelope-opening__prompt::before,
+.envelope-opening__prompt::after {
+  width: 0.95rem;
+  height: 1px;
+  background: var(--opening-gold);
+  content: '';
+}
+
+.envelope-opening__trigger:focus-visible .envelope-opening__prompt {
+  outline: 1px solid var(--opening-gold);
+  outline-offset: 2px;
+}
+
+.envelope-paper {
+  position: relative;
+  display: block;
+  width: calc(100% - 0.6rem);
+  aspect-ratio: 1.58;
+  perspective: 720px;
+}
+
+.envelope-paper__stack {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: rotate(-4deg);
+  transform-style: preserve-3d;
+}
+
+.envelope-paper__shell,
+.envelope-paper__letter,
+.envelope-paper__pocket,
+.envelope-paper__left,
+.envelope-paper__right,
+.envelope-paper__bottom,
+.envelope-paper__flap,
+.envelope-paper__flap-front,
+.envelope-paper__flap-back {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.envelope-paper__shell {
+  z-index: 1;
+  background: var(--opening-beige) var(--envelope-paper-image) center / 300px;
+  background-blend-mode: multiply;
+  border: 1px solid #9b876440;
+  border-radius: 4px;
+  box-shadow: 0 27px 30px -17px #392b1f66, 0 13px 17px -9px #5c493945, 0 2px 4px #4c352b25;
+}
+
+.envelope-paper__letter {
+  z-index: 3;
+  inset: 9% 7% 7%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 5%;
+  border: 1px solid #795c3533;
+  border-radius: 2px;
+  background: var(--opening-white) var(--envelope-paper-image) center / 320px;
+  background-blend-mode: multiply;
+  box-shadow: 0 2px 5px #4e392628;
+}
+
+.envelope-paper__letter-border {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.75rem;
+  border: 1px solid var(--opening-gold);
+}
+
+.envelope-paper__letter-label { font-size: clamp(0.43rem, 1.6vw, 0.6rem); }
+
+.envelope-paper__letter-names {
+  font: 500 clamp(1.5rem, 7vw, 2.45rem) / 0.95 var(--opening-serif);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.envelope-paper__pocket {
+  z-index: 4;
+  overflow: hidden;
+  border-radius: 4px;
+  filter: drop-shadow(0 -1px 1px #49362221);
+}
+
+.envelope-paper__left,
+.envelope-paper__right,
+.envelope-paper__bottom,
+.envelope-paper__flap-front,
+.envelope-paper__flap-back {
+  background-image: var(--fold-light), var(--envelope-paper-image);
+  background-repeat: no-repeat, repeat;
+  background-position: center;
+  background-size: cover, 300px;
+  background-blend-mode: multiply;
+  background-color: var(--opening-white);
+}
+
+.envelope-paper__left {
+  --fold-light: linear-gradient(135deg, #c1a88446, #8b735b00 83%);
+  clip-path: polygon(0 0, 68% 66%, 22% 100%, 0 100%);
+}
+
+.envelope-paper__right {
+  --fold-light: linear-gradient(220deg, #9d805f59, #8b735b05 83%);
+  clip-path: polygon(100% 0, 32% 66%, 78% 100%, 100% 100%);
+}
+
+.envelope-paper__bottom {
+  --fold-light: linear-gradient(154deg, #8b735b00 49%, #9d805f30);
+  clip-path: polygon(0 100%, 38.5% 47%, 44% 40%, 50% 38%, 56% 40%, 61.5% 47%, 100% 100%);
+}
+
+.envelope-paper__bottom::after {
+  position: absolute;
+  inset: 1px;
+  clip-path: polygon(0 100%, 38.5% 47%, 44% 40%, 50% 38%, 56% 40%, 61.5% 47%, 100% 100%, 61.5% 48%, 56% 41%, 50% 39%, 44% 41%, 38.5% 48%);
+  background: #8c765c50;
+  content: '';
+}
+
+.envelope-paper__flap {
+  --flap-shape: polygon(0 0, 100% 0, 100% 4%, 64% 84%, 58% 95%, 54% 100%, 46% 100%, 42% 95%, 36% 84%, 0 4%);
+  z-index: 5;
+  bottom: auto;
+  height: 62%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+}
+
+.envelope-paper__flap-front,
+.envelope-paper__flap-back {
+  border-radius: 4px 4px 0 0;
+  clip-path: var(--flap-shape);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.envelope-paper__flap-front {
+  --fold-light: linear-gradient(160deg, #b8996e04 22%, #9d805f3d 87%, #9d805f42);
+}
+
+.envelope-paper__flap-front::after {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 4%, 36% 84%, 42% 95%, 46% 100%, 54% 100%, 58% 95%, 64% 84%, 100% 4%, 64% 82.5%, 58% 93.5%, 54% 98.5%, 46% 98.5%, 42% 93.5%, 36% 82.5%);
+  background: #7c694d68;
+  content: '';
+}
+
+.envelope-paper__flap-back {
+  --fold-light: linear-gradient(175deg, #7460493d, #ab8f69 120%);
+  background-color: var(--opening-beige);
+  transform: rotateY(180deg);
+}
+
+.envelope-paper__seal {
+  position: absolute;
+  z-index: 6;
+  top: 58%;
+  left: 50%;
+  display: grid;
+  width: 19%;
+  max-width: 4.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  color: #5f4325;
+  color: color-mix(in srgb, var(--opening-gold) 28%, #3a2414);
+  background:
+    radial-gradient(ellipse at 31% 17%, #fff3ca9c 0%, #fff3ca00 54%),
+    radial-gradient(ellipse at 77% 84%, #56371074 0%, #56371000 61%),
+    var(--opening-gold);
+  border: 1px solid #785e40a0;
+  border-radius: 45% 53% 43% 49% / 52% 43% 56% 45%;
+  box-shadow: 1px 3px 5px #513a255c, inset 1px 2px 3px #fff1c6a6, inset -1px -3px 3px #5f3e285e;
+  transform: translate(-50%, -50%) rotate(-10deg);
+}
+
+.envelope-paper__seal::before {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid #f4e4ba85;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #63482c61, inset 1px 1px 1px #6a4c2f40, 0 2px 1px #654b3336;
+  content: '';
+}
+
+.envelope-paper__seal span {
+  font: 600 clamp(0.75rem, 4vw, 1.2rem) / 1 var(--opening-serif);
+  letter-spacing: -0.06em;
+  text-shadow: 0 1px #f7ecc4a8;
+}
+
+@media (max-height: 660px) {
+  .envelope-opening__stationery { gap: 2rem; }
+  .envelope-opening__trigger { gap: 1rem; }
+  .envelope-opening__rule { margin-bottom: 1rem; }
+}
+
+@media (max-width: 350px) {
+  .envelope-opening__stationery {
+    padding-right: max(1.42rem, env(safe-area-inset-right));
+    padding-left: max(1.42rem, env(safe-area-inset-left));
+  }
+
+  .envelope-opening__frame {
+    right: max(12px, env(safe-area-inset-right));
+    left: max(12px, env(safe-area-inset-left));
+  }
+}

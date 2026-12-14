@@ -1,0 +1,775 @@
+:where(.album-hero, .album-section, .album-closing) {
+  --album-edge: clamp(1.25rem, 7.25cqi, 2rem);
+  --album-accent: color-mix(in srgb, var(--ink) 72%, var(--gold));
+  --album-rule: color-mix(in srgb, var(--gold) 67%, transparent);
+  --album-shadow: color-mix(in srgb, var(--ink) 17%, transparent);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.album-section {
+  padding: clamp(3.85rem, 14cqi, 5.4rem) var(--album-edge);
+}
+
+.album-section__header {
+  margin-block-end: 2.75rem;
+}
+
+.album-heading {
+  margin: 0;
+  font: 500 clamp(2.35rem, 9.1cqi, 2.85rem) / 0.95 var(--font-serif);
+  letter-spacing: -0.037em;
+  text-wrap: balance;
+}
+
+.album-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.63rem;
+  margin-block-end: 1.18rem;
+  color: var(--album-accent);
+}
+
+.album-decoration::before,
+.album-decoration::after {
+  display: block;
+  inline-size: 1.6rem;
+  block-size: 1px;
+  background: var(--album-rule);
+  content: '';
+}
+
+.album-label {
+  margin: 0;
+  color: var(--album-accent);
+  font: 600 0.63rem / 1.5 var(--font-sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.album-handwritten {
+  margin: 0;
+  font: 400 1.85rem / 1.15 var(--font-script);
+}
+
+.album-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  overflow: clip;
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--secondary-bg);
+}
+
+.album-photo img,
+.album-photo__placeholder {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.album-photo img {
+  object-fit: cover;
+  object-position: var(--album-photo-position, center);
+}
+
+.album-photo__placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--album-accent);
+  background-image: var(--wedding-paper-texture, url('/images/paper-texture.webp'));
+  background-size: 13rem;
+  background-blend-mode: multiply;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .album-photo--parallax img {
+      inset-block-start: -5%;
+      block-size: 110%;
+      animation: album-photo-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@keyframes album-photo-drift {
+  from { transform: translateY(-3%); }
+  to { transform: translateY(3%); }
+}
+
+.album-hero {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  overflow: clip;
+  padding: max(2.75rem, calc(env(safe-area-inset-top) + 1.75rem)) var(--album-edge) 1.85rem;
+  background-color: var(--primary-bg);
+  background-image: var(--wedding-paper-texture, url('/images/paper-texture.webp'));
+  background-size: 17rem;
+  background-blend-mode: multiply;
+}
+
+.album-hero__frame {
+  position: absolute;
+  z-index: -1;
+  inset: 0.8rem 0.72rem;
+  border: 1px solid var(--album-rule);
+  pointer-events: none;
+}
+
+.album-hero__frame::before {
+  position: absolute;
+  inset: 0.21rem;
+  border: 1px solid color-mix(in srgb, var(--gold) 27%, transparent);
+  content: '';
+}
+
+.album-hero__floral,
+.album-closing__floral {
+  position: absolute;
+  z-index: -1;
+  inline-size: clamp(8rem, 47%, 12rem);
+  aspect-ratio: 1;
+  background: var(--wedding-floral-decoration, url('/images/floral-decoration.webp')) center / contain no-repeat;
+  pointer-events: none;
+}
+
+.album-hero__floral {
+  inset-block-start: -3.2rem;
+  inset-inline-end: -3.3rem;
+  transform: rotate(-14deg);
+  opacity: 0.67;
+}
+
+.album-hero__content {
+  position: relative;
+  max-inline-size: 23rem;
+  margin-inline: auto;
+}
+
+.album-hero__eyebrow {
+  margin: 0;
+  color: var(--album-accent);
+  font: italic 400 clamp(1.24rem, 5.5cqi, 1.5rem) / 1 var(--font-serif);
+}
+
+.album-hero__name-block {
+  margin-block-start: 1.35rem;
+}
+
+.album-hero__names {
+  display: grid;
+  justify-items: center;
+  margin: 0.72rem 0 0;
+  color: var(--ink);
+  font: 500 clamp(3.9rem, 17.25cqi, 5.65rem) / 0.76 var(--font-serif);
+  letter-spacing: -0.06em;
+  overflow-wrap: anywhere;
+}
+
+.album-hero__names:focus {
+  outline: none;
+}
+
+.album-hero__names > span {
+  display: block;
+}
+
+.album-hero__names .album-hero__ampersand {
+  display: flex;
+  align-items: center;
+  gap: 0.76rem;
+  margin-block: 0.26rem 0.16rem;
+  color: var(--album-accent);
+  font: 400 clamp(1.72rem, 7.1cqi, 2.25rem) / 1 var(--font-script);
+  letter-spacing: 0;
+}
+
+.album-hero__ampersand::before,
+.album-hero__ampersand::after {
+  inline-size: clamp(1.25rem, 7cqi, 1.7rem);
+  block-size: 1px;
+  background: var(--album-rule);
+  content: '';
+}
+
+.album-hero__date {
+  margin: 1.35rem 0 0;
+  color: var(--album-accent);
+  font: 600 0.71rem / 1.35 var(--font-sans);
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
+}
+
+.album-hero__portrait {
+  position: relative;
+  inline-size: min(85%, 18.75rem);
+  aspect-ratio: 0.795;
+  margin: 1.65rem auto 0;
+  padding: 0.33rem;
+  border: 1px solid var(--album-rule);
+  border-radius: 50% 50% 2px 2px / 36% 36% 2px 2px;
+  background: var(--paper);
+  box-shadow: 0 0.8rem 1.5rem -1rem var(--album-shadow);
+}
+
+.album-hero__portrait .album-photo {
+  --album-photo-position: center 39%;
+  border-radius: inherit;
+}
+
+.album-hero__message {
+  margin: 1.65rem auto 0;
+  max-inline-size: 17rem;
+}
+
+.album-hero__message .album-handwritten {
+  color: var(--album-accent);
+  font-size: clamp(1.9rem, 8.9cqi, 2.4rem);
+}
+
+.album-hero__message p:last-child {
+  margin: 0.41rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.album-hero__scroll {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin: 0.6rem auto 0;
+  color: var(--album-accent);
+}
+
+.album-hero[data-active] .album-hero__scroll svg {
+  animation: album-scroll-cue 2.45s ease-in-out 2;
+}
+
+@keyframes album-scroll-cue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+.album-countdown {
+  background-color: var(--secondary-bg);
+  background-image: var(--wedding-paper-texture, url('/images/paper-texture.webp'));
+  background-size: 18rem;
+  background-blend-mode: multiply;
+  scroll-margin-block-start: env(safe-area-inset-top, 0px);
+}
+
+.album-countdown__content {
+  position: relative;
+  padding: 1.35rem 0.62rem 1.1rem;
+  border-block: 1px solid var(--album-rule);
+}
+
+.album-countdown__content .album-heading {
+  max-inline-size: 11ch;
+  margin-inline: auto;
+}
+
+.album-countdown__units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 2.05rem 0 0;
+}
+
+.album-countdown__units > div {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 0.38rem;
+  min-inline-size: 0;
+}
+
+.album-countdown__units > div + div::before {
+  position: absolute;
+  inset-block: 0.36rem 0.3rem;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  background: var(--album-rule);
+  content: '';
+}
+
+.album-countdown__units dt {
+  color: var(--album-accent);
+  font-size: clamp(0.51rem, 2.3cqi, 0.63rem);
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.album-countdown__units dd {
+  max-inline-size: 100%;
+  margin: 0;
+  font: 500 clamp(2.05rem, 10.2cqi, 3.3rem) / 0.88 var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+.album-countdown__units .album-countdown__long-number {
+  font-size: clamp(0.95rem, 5cqi, 1.4rem);
+}
+
+.album-countdown__message {
+  margin-block-start: 1.8rem;
+}
+
+.album-story {
+  background: var(--primary-bg);
+}
+
+.album-story__timeline {
+  position: relative;
+  display: grid;
+  gap: 2.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.album-story__timeline::before {
+  position: absolute;
+  inset-block: 0.52rem 0.5rem;
+  inset-inline-start: 0.31rem;
+  inline-size: 1px;
+  background: var(--album-rule);
+  content: '';
+}
+
+.album-story__milestone {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  min-inline-size: 0;
+  padding-inline-start: 1.62rem;
+  text-align: start;
+}
+
+.album-story__milestone::before {
+  position: absolute;
+  inset-block-start: 0.25rem;
+  inset-inline-start: 0;
+  inline-size: 0.63rem;
+  block-size: 0.63rem;
+  border: 2px solid var(--primary-bg);
+  outline: 1px solid var(--album-rule);
+  background: var(--gold);
+  content: '';
+  transform: rotate(45deg);
+}
+
+.album-story__copy h3,
+.album-schedule__event h3,
+.album-details__item h3 {
+  margin: 0.35rem 0 0;
+  font: 600 clamp(1.72rem, 6.5cqi, 2.05rem) / 1 var(--font-serif);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.album-story__copy .album-handwritten {
+  margin-block-start: 0.39rem;
+  color: var(--album-accent);
+  font-size: clamp(1.31rem, 5.85cqi, 1.7rem);
+}
+
+.album-story__print {
+  --album-photo-position: center 39%;
+  display: flex;
+  inline-size: min(82%, 17rem);
+  aspect-ratio: 1.33;
+  margin: 1.16rem 0 0.1rem 0.24rem;
+  padding: 0.36rem 0.36rem 0.77rem;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--gold) 24%, transparent);
+  box-shadow: 0 0.55rem 1.1rem -0.5rem var(--album-shadow);
+  transform: rotate(-2.7deg);
+}
+
+.album-story__milestone:nth-child(even) .album-story__print {
+  justify-self: end;
+  inline-size: min(78%, 16rem);
+  aspect-ratio: 1.21;
+  margin-inline-end: 0.29rem;
+  transform: rotate(2.5deg);
+}
+
+.album-story__print img {
+  filter: saturate(0.87) sepia(0.06);
+}
+
+.album-story__print img[src='/images/engagement-portrait.webp'] {
+  --album-photo-position: center 29%;
+}
+
+.album-gallery {
+  overflow: clip;
+  background: color-mix(in srgb, var(--primary-bg) 66%, var(--rose));
+}
+
+.album-gallery__photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  row-gap: 1rem;
+}
+
+.album-gallery__print:nth-child(3n + 1) {
+  z-index: 1;
+  margin: 0 -0.23rem 1.1rem 0.27rem;
+}
+
+.album-gallery__print:nth-child(3n + 2) {
+  z-index: 2;
+  margin: 1.08rem 0.3rem 0 -0.17rem;
+}
+
+.album-gallery__trigger {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 0.76;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: zoom-in;
+}
+
+.album-gallery__print .album-gallery__trigger {
+  padding: 0.34rem 0.34rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  box-shadow: 0 0.85rem 1.3rem -0.5rem var(--album-shadow);
+  transform: rotate(-5.4deg);
+}
+
+.album-gallery__print:nth-child(3n + 2) .album-gallery__trigger {
+  transform: rotate(5.7deg);
+}
+
+.album-gallery__cinematic {
+  grid-column: 1 / -1;
+  margin: 0.6rem calc(-1 * var(--album-edge)) 0;
+}
+
+.album-gallery__cinematic .album-gallery__trigger {
+  --album-photo-position: center 28%;
+  aspect-ratio: 1.47;
+}
+
+.album-gallery__expand {
+  position: absolute;
+  inset-block-end: 0.7rem;
+  inset-inline-end: 0.63rem;
+  display: grid;
+  place-items: center;
+  inline-size: 1.8rem;
+  block-size: 1.8rem;
+  border-radius: 50%;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 93%, transparent);
+  box-shadow: 0 0.15rem 0.6rem var(--album-shadow);
+}
+
+.album-gallery__print .album-gallery__expand {
+  inset-block-end: 1.25rem;
+}
+
+.album-lightbox {
+  overflow: visible;
+  max-inline-size: min(92vw, 57rem);
+  max-block-size: 86vh;
+  max-block-size: 86dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+html:has(.album-lightbox[open]) {
+  overflow: hidden;
+}
+
+.album-lightbox::backdrop {
+  background: color-mix(in srgb, var(--ink) 92%, black);
+  opacity: 0.97;
+}
+
+.album-lightbox__close {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.56rem;
+  inset-inline-end: 0.56rem;
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid var(--album-rule);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.album-lightbox__photo {
+  inline-size: min(90vw, 55rem);
+  block-size: min(83vh, 48rem);
+  block-size: min(83dvh, 48rem);
+  background: transparent;
+}
+
+.album-lightbox__photo img {
+  object-fit: contain;
+}
+
+.album-schedule {
+  background: var(--primary-bg);
+}
+
+.album-schedule__date {
+  margin: 0.72rem 0 0;
+  color: var(--album-accent);
+  font: italic 400 1.25rem / 1.2 var(--font-serif);
+}
+
+.album-schedule__timeline {
+  position: relative;
+  display: grid;
+  gap: 1.7rem;
+  max-inline-size: 18.25rem;
+  margin: 0 auto;
+  padding: 0;
+  text-align: start;
+  list-style: none;
+}
+
+.album-schedule__timeline::before {
+  position: absolute;
+  inset-block: 1.2rem 1.6rem;
+  inset-inline-start: 1.27rem;
+  inline-size: 1px;
+  background: var(--album-rule);
+  content: '';
+}
+
+.album-schedule__event {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.album-schedule__event h3 {
+  margin-block-start: 0.19rem;
+  font-size: clamp(1.37rem, 6.5cqi, 1.76rem);
+}
+
+.album-schedule__icon {
+  display: grid;
+  place-items: center;
+  inline-size: 2.6rem;
+  block-size: 2.6rem;
+  border: 1px solid var(--album-rule);
+  border-radius: 50%;
+  background: var(--primary-bg);
+  color: var(--album-accent);
+}
+
+.album-schedule__time {
+  letter-spacing: 0.115em;
+}
+
+.album-schedule__time span {
+  letter-spacing: 0.04em;
+}
+
+.album-details {
+  padding-block-start: 0.7rem;
+  background: var(--primary-bg);
+}
+
+.album-details__card {
+  padding: 2.4rem 0.89rem 2.1rem;
+  border: 1px solid var(--album-rule);
+  outline: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+  outline-offset: 0.29rem;
+  background-color: var(--paper);
+  background-image: var(--wedding-paper-texture, url('/images/paper-texture.webp'));
+  background-size: 18rem;
+  background-blend-mode: multiply;
+}
+
+.album-details__item {
+  display: flex;
+  align-items: start;
+  gap: 0.75rem;
+  max-inline-size: 16rem;
+  margin: 1.3rem auto 0;
+  text-align: start;
+}
+
+.album-details__item > svg {
+  flex: none;
+  margin-block-start: 0.32rem;
+  color: var(--album-accent);
+}
+
+.album-details__item h3 {
+  margin-block-start: 0.05rem;
+  font-size: 1.48rem;
+}
+
+.album-details__item :is(address, p) {
+  margin: 0.35rem 0 0;
+  font: 400 0.8rem / 1.55 var(--font-sans);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.album-details__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.58rem;
+  margin-block-start: 1.28rem;
+}
+
+.album-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.53rem;
+  min-block-size: 2.9rem;
+  padding: 0.48rem 1.06rem;
+  border: 1px solid var(--album-rule);
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 0.73rem / 1.3 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.album-action svg {
+  flex: none;
+}
+
+.album-action:hover:not(:disabled) {
+  border-color: var(--gold);
+  background-color: color-mix(in srgb, var(--paper) 66%, var(--secondary-bg));
+}
+
+.album-action:disabled {
+  cursor: default;
+  opacity: 0.62;
+}
+
+.album-action-status {
+  margin: 0.85rem auto 0;
+  color: var(--album-accent);
+  font: 400 0.74rem / 1.5 var(--font-sans);
+}
+
+.album-action-status:empty {
+  margin: 0;
+}
+
+.album-closing__photograph {
+  --album-photo-position: center 42%;
+  aspect-ratio: 1.14;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.album-closing__letter {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: 3.65rem var(--album-edge) max(3.3rem, calc(env(safe-area-inset-bottom) + 2rem));
+  background-color: var(--secondary-bg);
+  background-image: var(--wedding-paper-texture, url('/images/paper-texture.webp'));
+  background-size: 16rem;
+  background-blend-mode: multiply;
+}
+
+.album-closing__letter::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0.74rem;
+  border: 1px solid var(--album-rule);
+  pointer-events: none;
+  content: '';
+}
+
+.album-closing__floral {
+  inset-inline-start: -3rem;
+  inset-block-end: -4.35rem;
+  transform: rotate(158deg);
+  opacity: 0.54;
+}
+
+.album-closing__content {
+  max-inline-size: 21.8rem;
+  margin-inline: auto;
+}
+
+.album-closing__content .album-heading {
+  font-size: clamp(2.55rem, 10cqi, 3.2rem);
+}
+
+.album-closing__welcome {
+  margin: 0.92rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.album-closing__sign-off {
+  margin-block-start: 2rem;
+}
+
+.album-closing__names {
+  margin: 0.48rem 0;
+  font-size: clamp(2.1rem, 10cqi, 3.2rem);
+  overflow-wrap: anywhere;
+}
+
+.album-closing__date {
+  margin: 0 0 1.55rem;
+  color: var(--album-accent);
+  font: 600 0.68rem / 1.45 var(--font-sans);
+  letter-spacing: 0.2em;
+}
+
+:where(.album-hero__scroll, .album-gallery__trigger, .album-lightbox__close, .album-action):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album-hero[data-active] .album-hero__scroll svg,
+  .album-photo--parallax img {
+    animation: none;
+  }
+
+  .album-action {
+    transition: none;
+  }
+}
