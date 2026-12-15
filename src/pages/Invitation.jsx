@@ -7,6 +7,8 @@ import LoveStory from '../components/LoveStory.jsx'
 import PhotoGallery from '../components/PhotoGallery.jsx'
 import MusicPlayer, { FloatingMusicControl } from '../components/MusicPlayer.jsx'
 import WeddingSchedule from '../components/WeddingSchedule.jsx'
+import Venue from '../components/Venue.jsx'
+import DressCode from '../components/DressCode.jsx'
 import WeddingDetails from '../components/WeddingDetails.jsx'
 import ClosingSection from '../components/ClosingSection.jsx'
 import { themeVariables } from '../config/themeConfig.js'
@@ -54,6 +56,8 @@ function InvitationContents({ config, preview }) {
         <PhotoGallery config={config} />
         {showMusic && <MusicPlayer config={config} player={player} />}
         <WeddingSchedule config={config} />
+        <Venue venue={config.venue} />
+        <DressCode dressCode={config.venue?.dressCode} />
         <WeddingDetails config={config} />
         <ClosingSection config={config} preview={preview} />
       </Content>

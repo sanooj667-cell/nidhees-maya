@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { getWeddingInstant } from '../utils/wedding.js'
 import { AlbumDecoration, AlbumReveal } from './InvitationVisuals.jsx'
+import WeddingCalendar from './WeddingCalendar.jsx'
 
 function dateFormatter(timeZone) {
   const options = { day: 'numeric', month: 'numeric', year: 'numeric', timeZone }
@@ -51,6 +52,7 @@ export default function Countdown({ config }) {
               : config.messages.countdownAfter || 'Here’s to a lifetime of love and happiness!'}
           </p>
         )}
+        <WeddingCalendar config={config} />
       </AlbumReveal>
     </section>
   )

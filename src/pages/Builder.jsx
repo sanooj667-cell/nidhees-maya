@@ -1,11 +1,12 @@
 import { useDeferredValue, useMemo, useRef, useState } from 'react'
 import {
   ArrowUpRight, CalendarDays, ChevronDown, Download, Heart, Image as PhotoIcon,
-  LockKeyhole, Mail, MapPin, Music2, Palette, PencilLine, Plus, Save, Smartphone, Upload, X,
+  LockKeyhole, Mail, MapPin, Music2, Palette, PencilLine, Plus, Save, Shirt, Smartphone, Upload, X,
 } from 'lucide-react'
 import {
   defaultWeddingConfig, isDateInput, isTimeInput, loadWeddingDraft, normalizeWeddingConfig, saveWeddingDraft,
 } from '../config/weddingConfig.js'
+import { getLocationUrl } from '../utils/wedding.js'
 import Invitation from './Invitation.jsx'
 import '../styles/builder.css'
 
@@ -179,6 +180,7 @@ export default function Builder() {
   const importInput = useRef(null)
   const deferredDraft = useDeferredValue(draft)
   const preview = useMemo(() => prepareConfig(deferredDraft), [deferredDraft])
+  const locationLinkInvalid = Boolean(draft.venue.mapsUrl.trim() && !getLocationUrl(draft.venue.mapsUrl))
 
   function edit(update) {
     setDraft(update)
@@ -351,11 +353,26 @@ export default function Builder() {
               <AddItem onClick={() => addItem('schedule', { title: '', time: '', endTime: '', icon: 'calendar' })}>Add event</AddItem>
             </EditorSection>
 
-            <EditorSection title="Venue & dress code" icon={MapPin}>
-              <FieldList fields={[
-                ['name', 'Venue name'], ['address', 'Street address', 'textarea'],
-                ['mapsUrl', 'Google Maps URL', 'url'], ['dressCode', 'Dress code'],
-              ]} values={draft.venue} onChange={(key, value) => setGroupField('venue', key, value)} />
+            <EditorSection title="Venue" icon={MapPin}>
+              <div className="builder-fields">
+                <Field label="Venue name" value={draft.venue.name} onChange={(value) => setGroupField('venue', 'name', value)} />
+                <Field label="Street address" type="textarea" value={draft.venue.address} onChange={(value) => setGroupField('venue', 'address', value)} />
+                <div>
+                  <Field
+                    label="Location link"
+                    type="url"
+                    value={draft.venue.mapsUrl}
+                    onChange={(value) => setGroupField('venue', 'mapsUrl', value)}
+                    aria-invalid={locationLinkInvalid || undefined}
+                    aria-describedby={locationLinkInvalid ? 'venue-link-error' : undefined}
+                  />
+                  {locationLinkInvalid && <p className="builder-field-error" id="venue-link-error">Enter a valid HTTPS location link.</p>}
+                </div>
+              </div>
+            </EditorSection>
+
+            <EditorSection title="Dress Code" icon={Shirt}>
+              <Field label="Dress code message" value={draft.venue.dressCode} onChange={(value) => setGroupField('venue', 'dressCode', value)} />
             </EditorSection>
 
             <EditorSection title="Music" icon={Music2}>

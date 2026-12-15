@@ -48,17 +48,12 @@ export function formatTime(value) {
   return (Number(hour) % 12 || 12) + ':' + minute + (Number(hour) < 12 ? ' AM' : ' PM')
 }
 
-export function isGoogleMapsUrl(value) {
+export function getLocationUrl(value) {
   try {
     const url = new URL(value)
-    if (url.protocol !== 'https:' || url.username || url.password) return false
-    if (url.hostname === 'maps.app.goo.gl') return url.pathname.length > 1
-    if (url.hostname === 'goo.gl') return /^\/maps\/.+/.test(url.pathname)
-
-    const host = /^(?:(?:www|maps)\.)?google\.(?:com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2}|cat)$/
-    return host.test(url.hostname) && (url.hostname.startsWith('maps.') || /^\/maps(?:\/|$)/.test(url.pathname))
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : ''
   } catch {
-    return false
+    return ''
   }
 }
 

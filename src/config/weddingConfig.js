@@ -29,14 +29,19 @@ export const defaultWeddingConfig = {
     { title: 'The First Meeting', date: 'July 2024', caption: 'Every beautiful story begins somewhere.', image: image('first-meet'), imageSmall: small('first-meet') },
     { title: 'We Became a Couple', date: 'December 2024', caption: 'From two separate paths to one beautiful journey.', image: image('became-a-couple'), imageSmall: small('became-a-couple') },
     { title: 'The Engagement', date: 'November 2025', caption: 'A promise of forever.', image: image('engagement-portrait'), imageSmall: small('engagement-portrait') },
-    { title: 'Our Forever Begins', date: 'January 10, 2027', caption: 'The beginning of our happily ever after.', image: image('wedding'), imageSmall: small('wedding') },
+    { title: 'Our Forever Begins', date: 'January 10, 2027', caption: 'The beginning of our happily ever after.', image: image('our-forever-begins'), imageSmall: small('our-forever-begins') },
   ],
   schedule: [
     { time: '16:00', endTime: '', title: 'Guest Arrival & Welcome', icon: 'welcome' },
     { time: '17:00', endTime: '', title: 'Wedding Reception', icon: 'reception' },
     { time: '18:00', endTime: '20:00', title: 'Dinner', icon: 'dinner' },
   ],
-  venue: { name: '', address: '', mapsUrl: '', dressCode: '' },
+  venue: {
+    name: '',
+    address: '',
+    mapsUrl: 'https://maps.app.goo.gl/V6BQcxFwJHSsQz72A?g_st=iw',
+    dressCode: 'Wear your favorite color',
+  },
   music: { src: '', title: '', artist: '' },
   theme: defaultTheme,
   messages: {

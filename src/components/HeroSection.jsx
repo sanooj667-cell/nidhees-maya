@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown } from 'lucide-react'
+import { defaultWeddingConfig } from '../config/weddingConfig.js'
 import { formatWeddingDate, getWeddingInstant } from '../utils/wedding.js'
 import { AlbumDecoration, AlbumPhoto } from './InvitationVisuals.jsx'
 
@@ -18,6 +19,9 @@ export default function HeroSection({ config, active = true }) {
   const date = formatWeddingDate(config, { day: 'numeric', month: 'long', year: 'numeric' }, 'en-GB')
   const hasCountdown = Number.isFinite(getWeddingInstant(config)?.getTime())
   const couple = `${groomName} & ${brideName}`
+  const photoAlt = config.heroImageAlt || (heroImage === defaultWeddingConfig.heroImage
+    ? 'Close-up of the couple holding hands, showing an engagement ring'
+    : `Portrait of ${couple}`)
 
   return (
     <section className="album-hero" aria-labelledby="invitation-heading" data-active={active || undefined}>
@@ -43,7 +47,7 @@ export default function HeroSection({ config, active = true }) {
           {date && <p className="album-hero__date"><time dateTime={config.weddingDate}>{date}</time></p>}
         </motion.div>
         <motion.figure className="album-hero__portrait" variants={variants}>
-          <AlbumPhoto src={heroImage} srcSmall={heroImageSmall} alt={config.heroImageAlt || `Portrait of ${couple}`} eager />
+          <AlbumPhoto src={heroImage} srcSmall={heroImageSmall} alt={photoAlt} eager />
         </motion.figure>
         <motion.div className="album-hero__message" variants={variants}>
           <p className="album-handwritten">{messages.announcement}</p>
