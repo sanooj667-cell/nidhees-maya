@@ -23,11 +23,11 @@ export const defaultWeddingConfig = {
   gallery: [
     { src: image('first-meet'), srcSmall: small('first-meet'), alt: 'The couple taking a selfie together' },
     { src: image('couple-hero'), srcSmall: small('couple-hero'), alt: 'A close-up of joined hands and an engagement ring' },
-    { src: image('gallery-couple'), srcSmall: small('gallery-couple'), alt: 'The couple smiling side by side in a shopping mall' },
+    { src: image('became-a-couple'), srcSmall: small('became-a-couple'), alt: 'The couple smiling together by a shopping mall railing' },
   ],
   milestones: [
     { title: 'The First Meeting', date: 'July 2024', caption: 'Every beautiful story begins somewhere.', image: image('first-meet'), imageSmall: small('first-meet') },
-    { title: 'We Became a Couple', date: 'December 2024', caption: 'From two separate paths to one beautiful journey.', image: image('became-a-couple'), imageSmall: small('became-a-couple') },
+    { title: 'We Became a Couple', date: 'December 2024', caption: 'From two separate paths to one beautiful journey.', image: image('became-a-couple-rose'), imageSmall: small('became-a-couple-rose') },
     { title: 'The Engagement', date: 'November 2025', caption: 'A promise of forever.', image: image('engagement-portrait'), imageSmall: small('engagement-portrait') },
     { title: 'Our Forever Begins', date: 'January 10, 2027', caption: 'The beginning of our happily ever after.', image: image('our-forever-begins'), imageSmall: small('our-forever-begins') },
   ],

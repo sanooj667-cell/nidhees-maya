@@ -475,7 +475,7 @@
 }
 
 .album-story__print img[src='/images/engagement-portrait.webp'] {
-  --album-photo-position: center 29%;
+  --album-photo-position: center top;
 }
 
 .album-story__print img[src='/images/our-forever-begins.webp'] {
@@ -537,11 +537,25 @@
   aspect-ratio: 1.47;
 }
 
+.album-gallery__cinematic:last-child {
+  margin-inline: calc(-0.5 * var(--album-edge));
+}
+
+.album-gallery__cinematic:last-child .album-gallery__trigger {
+  padding: 0.35rem;
+  border-radius: 0.9rem;
+}
+
+.album-gallery__cinematic:last-child .album-photo {
+  border-radius: 0.55rem;
+}
+
 .album-gallery__cinematic img[src='/images/closing.webp'] {
   --album-photo-position: center 23%;
 }
 
-.album-gallery__cinematic img[src='/images/gallery-couple.webp'] {
+.album-gallery__cinematic img[src='/images/gallery-couple.webp'],
+.album-gallery__cinematic img[src='/images/became-a-couple.webp'] {
   --album-photo-position: center 64%;
 }
 
