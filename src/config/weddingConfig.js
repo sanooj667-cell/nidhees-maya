@@ -5,7 +5,7 @@ const small = (name) => image(name + '-small')
 export const draftStorageKey = 'royal-ivory-wedding-draft-v1'
 
 export const defaultWeddingConfig = {
-  groomName: 'Nidheesh p',
+  groomName: 'Nidheesh',
   brideName: 'Maya',
   initials: 'N & M',
   weddingDate: '2027-01-10',
@@ -21,9 +21,9 @@ export const defaultWeddingConfig = {
   closingImage: image('closing'),
   closingImageSmall: small('closing'),
   gallery: [
-    { src: image('couple'), srcSmall: small('couple'), alt: 'The couple walking together in a sunlit garden' },
-    { src: image('engagement'), srcSmall: small('engagement'), alt: 'A close-up of joined hands and an engagement ring' },
-    { src: image('wedding'), srcSmall: small('wedding'), alt: 'The couple sharing a quiet moment on a veranda' },
+    { src: image('first-meet'), srcSmall: small('first-meet'), alt: 'The couple taking a selfie together' },
+    { src: image('couple-hero'), srcSmall: small('couple-hero'), alt: 'A close-up of joined hands and an engagement ring' },
+    { src: image('gallery-couple'), srcSmall: small('gallery-couple'), alt: 'The couple smiling side by side in a shopping mall' },
   ],
   milestones: [
     { title: 'The First Meeting', date: 'July 2024', caption: 'Every beautiful story begins somewhere.', image: image('first-meet'), imageSmall: small('first-meet') },

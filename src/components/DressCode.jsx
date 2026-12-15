@@ -8,7 +8,7 @@ export default function DressCode({ dressCode }) {
 
   return (
     <section className="album-section album-dress-code" aria-labelledby="dress-code-heading">
-      <AlbumReveal className="album-dress-code__card">
+      <AlbumReveal>
         <div className="album-dress-code__heading">
           <Heart size={15} strokeWidth={1.25} aria-hidden="true" />
           <h2 className="album-handwritten" id="dress-code-heading">Dress Code</h2>
